@@ -7,6 +7,8 @@ export interface BookRequest {
   bookId: number;
   bookTitle: string;
   quantity: number;
-  requestDate: string;
+  // The backend uses "requestedAt" – keep the old name for legacy code
+  requestDate?: string;
+  requestedAt: string;
   status: BookRequestStatus;
 }
