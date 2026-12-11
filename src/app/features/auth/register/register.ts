@@ -10,6 +10,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
+import { toast } from 'ngx-sonner';
 import { AuthService } from '../../../services/auth.service';
 import { RegisterRequest } from '../../../models/auth.model';
 
@@ -88,11 +89,13 @@ export class Register {
     this.authService.register(request).subscribe({
       next: () => {
         this.isSubmitting = false;
+        toast.success('Account created successfully. Please sign in.');
         this.router.navigate(['/login'], { queryParams: { registered: 'true' } });
       },
       error: () => {
         this.isSubmitting = false;
         this.errorMessage = 'Registration failed. Please try again.';
+        toast.error(this.errorMessage);
       },
     });
   }

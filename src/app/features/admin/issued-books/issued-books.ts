@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { toast } from 'ngx-sonner';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Book } from '../../../models/book.model';
@@ -20,6 +21,8 @@ export class IssuedBooks implements OnInit {
   successMessage = '';
   bookDetailsUnavailable = false;
   returningIssueId: number | null = null;
+  currentPage = 1;
+  readonly pageSize = 6;
 
   constructor(
     private issueService: IssueService,
@@ -49,6 +52,7 @@ export class IssuedBooks implements OnInit {
     }).subscribe({
       next: ({ issues, books }) => {
         this.issues = issues;
+        this.currentPage = Math.min(this.currentPage, this.totalPages);
         this.booksById = new Map(
           books
             .filter((book): book is Book & { id: number } => book.id !== undefined)
@@ -60,6 +64,7 @@ export class IssuedBooks implements OnInit {
       },
       error: (error) => {
         this.errorMessage = 'Unable to load issued book records. Please try again.';
+        toast.error(this.errorMessage);
         this.loading = false;
         console.error(error);
         this.changeDetectorRef.markForCheck();
@@ -88,12 +93,13 @@ export class IssuedBooks implements OnInit {
         );
         this.returningIssueId = null;
         this.successMessage = `"${issue.bookTitle}" was marked as returned.`;
+        toast.success(this.successMessage);
         this.loadIssues();
         this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
         this.returningIssueId = null;
-        this.errorMessage = `Unable to return "${issue.bookTitle}". Please try again.`;
+        toast.error(`Unable to return "${issue.bookTitle}". Please try again.`);
         console.error(error);
         this.changeDetectorRef.markForCheck();
       },
@@ -102,5 +108,40 @@ export class IssuedBooks implements OnInit {
 
   getBookDetails(bookId: number): Book | undefined {
     return this.booksById.get(bookId);
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.issues.length / this.pageSize));
+  }
+
+  get paginatedIssues(): BookIssue[] {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    return this.issues.slice(startIndex, startIndex + this.pageSize);
+  }
+
+  get pageNumbers(): number[] {
+    return Array.from({ length: this.totalPages }, (_, index) => index + 1);
+  }
+
+  get startItemIndex(): number {
+    if (this.issues.length === 0) return 0;
+    return (this.currentPage - 1) * this.pageSize + 1;
+  }
+
+  get endItemIndex(): number {
+    return Math.min(this.currentPage * this.pageSize, this.issues.length);
+  }
+
+  goToPage(page: number): void {
+    const clampedPage = Math.max(1, Math.min(page, this.totalPages));
+    this.currentPage = clampedPage;
+  }
+
+  previousPage(): void {
+    this.goToPage(this.currentPage - 1);
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage + 1);
   }
 }

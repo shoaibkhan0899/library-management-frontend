@@ -1,24 +1,12 @@
-<main class="min-h-[calc(100vh-73px)] bg-stone-100 px-4 py-8 text-stone-900 sm:px-6 lg:px-8">
+<main class="min-h-[calc(100vh-73px)] bg-stone-100 px-4 py-6 text-stone-900 sm:px-6 lg:px-8">
   <section class="mx-auto max-w-7xl">
-    <div class="mb-6">
+    <div class="mb-4">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Library collection</p>
-      <h1 class="mt-2 text-3xl font-bold text-stone-900">Browse Books</h1>
-      <p class="mt-2 max-w-2xl text-sm leading-6 text-stone-600">Discover books available in the Campus Library.</p>
+      <h1 class="mt-1 text-3xl font-bold text-stone-900">Browse Books</h1>
+      <p class="mt-1 max-w-2xl text-sm leading-6 text-stone-600">Discover books available in the Campus Library.</p>
     </div>
 
-    @if (requestSuccessMessage) {
-      <p class="mb-5 border-l-4 border-emerald-700 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900" role="status">
-        {{ requestSuccessMessage }}
-      </p>
-    }
-
-    @if (requestErrorMessage) {
-      <p class="mb-5 border-l-4 border-red-700 bg-red-50 px-4 py-3 text-sm font-medium text-red-900" role="alert">
-        {{ requestErrorMessage }}
-      </p>
-    }
-
-    <div class="mb-6 flex flex-col gap-3 rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+    <div class="mb-4 flex flex-col gap-3 rounded-lg border border-stone-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center">
       <div class="relative flex-1">
         <input
           type="search"
@@ -67,18 +55,18 @@
       </div>
     } @else {
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        @for (book of filteredBooks; track book.id ?? book.isbn) {
+        @for (book of paginatedBooks; track book.id ?? book.isbn) {
           <article class="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-            <div class="grid h-64 place-items-center bg-stone-100 p-5">
+            <div class="grid h-44 place-items-center bg-stone-100 p-3">
               <img
-                class="h-56 w-40 rounded-md border border-stone-200 object-cover shadow-md"
+                class="h-36 w-28 rounded-md border border-stone-200 object-cover shadow-md"
                 [src]="book.imageUrl || fallbackImageUrl"
                 [alt]="book.title + ' cover'"
                 (error)="onImageError($event)"
               />
             </div>
 
-            <div class="p-5">
+            <div class="p-4">
               <div class="mb-3 flex items-center justify-between gap-3">
                 <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600">{{ book.category }}</span>
                 @if (book.quantity > 0) {
@@ -116,6 +104,49 @@
             </div>
           </article>
         }
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3 rounded-lg border border-stone-200 bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-stone-600">
+          Showing <span class="font-semibold text-stone-900">{{ startItemIndex }}–{{ endItemIndex }}</span> of
+          <span class="font-semibold text-stone-900">{{ filteredBooks.length }}</span>
+          {{ filteredBooks.length === 1 ? 'book' : 'books' }}
+        </p>
+
+        <nav class="flex flex-wrap items-center gap-1.5" aria-label="Browse books pagination">
+          <button
+            type="button"
+            (click)="previousPage()"
+            [disabled]="currentPage === 1"
+            class="min-h-8 rounded-md border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Previous
+          </button>
+
+          @for (page of pageNumbers; track page) {
+            <button
+              type="button"
+              (click)="goToPage(page)"
+              [attr.aria-current]="page === currentPage ? 'page' : null"
+              [class]="
+                page === currentPage
+                  ? 'min-h-8 min-w-8 rounded-md bg-emerald-900 px-2.5 text-xs font-semibold text-white'
+                  : 'min-h-8 min-w-8 rounded-md border border-stone-300 bg-white px-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100'
+              "
+            >
+              {{ page }}
+            </button>
+          }
+
+          <button
+            type="button"
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages"
+            class="min-h-8 rounded-md border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Next
+          </button>
+        </nav>
       </div>
     }
   </section>

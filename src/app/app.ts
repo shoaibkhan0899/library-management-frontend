@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NgxSonnerToaster } from 'ngx-sonner';
 import { Navbar } from './shared/components/navbar/navbar';
 
 @Component({
-  imports: [Navbar, RouterOutlet],
+  imports: [Navbar, RouterOutlet, NgxSonnerToaster],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

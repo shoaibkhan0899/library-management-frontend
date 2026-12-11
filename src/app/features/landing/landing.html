@@ -1,52 +1,371 @@
 <main class="bg-[#edf2eb] text-[#172f2b]">
-	<section id="home" class="mx-auto grid min-h-[480px] max-w-7xl content-center gap-8 px-6 py-20 sm:px-10 lg:grid-cols-[1.4fr_0.6fr] lg:px-12">
-		<div class="max-w-3xl">
-			<p class="mb-4 text-xs font-bold tracking-[1.4px] text-[#ba573f]">ONE LIBRARY, OPEN TO EVERY READER</p>
-			<h1 class="m-0 max-w-2xl font-serif text-5xl font-normal leading-tight text-[#173c34] sm:text-6xl">Welcome to Campus Library</h1>
-			<p class="mt-6 max-w-xl text-base leading-7 text-[#68746d]">A simple place for students to discover books and for staff to keep the collection organized.</p>
-			@if (!isLoggedIn()) {
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a routerLink="/login" class="inline-flex min-h-12 items-center justify-center rounded bg-[#1d5b4b] px-5 text-sm font-semibold text-[#fffefa] transition hover:bg-[#164b3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]">Login</a>
-					<a routerLink="/register" class="inline-flex min-h-12 items-center justify-center rounded border border-[#1d5b4b] bg-[#fffefa] px-5 text-sm font-semibold text-[#1d5b4b] transition hover:bg-[#d7eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]">Register</a>
-				</div>
-			}
-		</div>
-		<aside class="hidden items-end justify-end lg:flex" aria-hidden="true">
-			<div class="w-full max-w-xs border-l-4 border-[#ba573f] bg-[#fffefa] p-6">
-				<p class="m-0 font-serif text-2xl leading-snug text-[#173c34]">Read, learn, return for more.</p>
-			</div>
-		</aside>
-	</section>
+  <!-- Hero Section -->
+  <section
+    id="home"
+    class="relative overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_23px,rgba(29,76,64,0.03)_24px_25px)]"
+  >
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:px-12">
+      <div class="max-w-2xl">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d5dfd4] bg-[#fffefa] px-3.5 py-1.5 shadow-xs">
+          <span class="size-2 rounded-full bg-[#ba573f]" aria-hidden="true"></span>
+          <span class="text-[11px] font-bold uppercase tracking-[1.4px] text-[#173c34]">
+            One library, open to every reader
+          </span>
+        </div>
 
-	<section id="about" class="border-y border-[#d5dfd4] bg-[#fffefa]">
-		<div class="mx-auto grid max-w-7xl gap-4 px-6 py-14 sm:px-10 lg:grid-cols-[220px_1fr] lg:px-12">
-			<h2 class="m-0 font-serif text-3xl font-normal text-[#173c34]">About the library</h2>
-			<p class="m-0 max-w-3xl text-sm leading-7 text-[#68746d]">Campus Library brings the collection and its readers together. Students can browse available books and keep track of what they have borrowed, while staff manage the library from one place.</p>
-		</div>
-	</section>
+        <h1
+          class="m-0 min-h-[2.24em] font-serif text-4xl font-normal leading-[1.12] text-[#173c34] sm:text-5xl lg:text-6xl"
+          aria-label="Welcome to Campus Library"
+        >
+          <span class="block" aria-hidden="true">
+            {{ typedPrefix() }}@if (!isTypingDone() && typedHighlight().length === 0) {
+              <span
+                class="ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-pulse bg-[#ba573f]"
+              ></span>
+            }
+          </span>
+          @if (typedHighlight().length > 0) {
+            <span class="block italic text-[#1d5b4b]" aria-hidden="true">
+              {{ typedHighlight() }}@if (!isTypingDone()) {
+                <span
+                  class="ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-pulse bg-[#ba573f]"
+                ></span>
+              }
+            </span>
+          }
+        </h1>
 
-	<section id="features" class="mx-auto max-w-7xl px-6 py-14 sm:px-10 lg:px-12">
-		<h2 class="m-0 font-serif text-3xl font-normal text-[#173c34]">Library essentials</h2>
-		<div class="mt-8 grid gap-8 border-t border-[#d5dfd4] pt-6 sm:grid-cols-3">
-			<div>
-				<h3 class="m-0 text-sm font-semibold text-[#1d5b4b]">Find books</h3>
-				<p class="mb-0 mt-2 text-sm leading-6 text-[#68746d]">Browse the collection and check what is available.</p>
-			</div>
-			<div>
-				<h3 class="m-0 text-sm font-semibold text-[#1d5b4b]">Manage the collection</h3>
-				<p class="mb-0 mt-2 text-sm leading-6 text-[#68746d]">Staff can keep book records organized in one place.</p>
-			</div>
-			<div>
-				<h3 class="m-0 text-sm font-semibold text-[#1d5b4b]">Track borrowed books</h3>
-				<p class="mb-0 mt-2 text-sm leading-6 text-[#68746d]">Students can review their issued books.</p>
-			</div>
-		</div>
-	</section>
+        <p class="mt-6 max-w-xl text-base leading-7 text-[#526059] sm:text-lg">
+          A calm, modern place for students to discover books, submit borrow requests in seconds, and track every issued copy — while staff manage the entire collection effortlessly.
+        </p>
 
-	<footer class="border-t border-[#d5dfd4] bg-[#fffefa]">
-		<div class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-xs text-[#68746d] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
-			<span class="font-semibold text-[#173c34]">Campus Library</span>
-			<span>One library, shared by its community.</span>
-		</div>
-	</footer>
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          @if (!isLoggedIn()) {
+            <a
+              routerLink="/login"
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#1d5b4b] px-6 text-sm font-semibold text-[#fffefa] shadow-sm transition hover:-translate-y-px hover:bg-[#164b3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+            >
+              <span>Sign in</span>
+              <svg lucideArrowRight size="16" aria-hidden="true"></svg>
+            </a>
+            <a
+              routerLink="/register"
+              class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#1d5b4b] bg-[#fffefa] px-6 text-sm font-semibold text-[#1d5b4b] transition hover:-translate-y-px hover:bg-[#d7eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+            >
+              Create student account
+            </a>
+          } @else {
+            <a
+              [routerLink]="getDashboardLink()"
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#1d5b4b] px-6 text-sm font-semibold text-[#fffefa] shadow-sm transition hover:-translate-y-px hover:bg-[#164b3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+            >
+              <span>Go to Dashboard</span>
+              <svg lucideArrowRight size="16" aria-hidden="true"></svg>
+            </a>
+          }
+        </div>
+
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-[#526059]">
+          <span class="inline-flex items-center gap-1.5">
+            <svg lucideCheckCircle2 size="15" class="text-[#1d5b4b]" aria-hidden="true"></svg>
+            Real-time book availability
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg lucideCheckCircle2 size="15" class="text-[#1d5b4b]" aria-hidden="true"></svg>
+            One-click borrow requests
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg lucideCheckCircle2 size="15" class="text-[#1d5b4b]" aria-hidden="true"></svg>
+            Role-based student &amp; admin panels
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Visual Showcase Card -->
+      <aside class="relative" aria-hidden="true">
+        <div class="rounded-xl border border-[#d5dfd4] bg-[#fffefa] p-6 shadow-[0_20px_50px_rgba(23,47,43,0.08)] sm:p-7">
+          <div class="flex items-center justify-between border-b border-[#edf2eb] pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="grid size-9 place-items-center rounded-lg bg-[#d7eee6] text-[#175c4b]">
+                <svg lucideLibrary size="18"></svg>
+              </span>
+              <div>
+                <p class="m-0 text-sm font-bold text-[#173c34]">Collection Snapshot</p>
+                <p class="m-0 text-xs text-[#68746d]">Live borrowing workflow</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-[#edf2eb] px-2.5 py-1 text-[11px] font-semibold text-[#1d5b4b]">
+              Campus Catalog
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            <div class="flex items-center justify-between rounded-lg border border-[#edf2eb] bg-[#f8faf7] px-4 py-3">
+              <div>
+                <p class="m-0 text-sm font-semibold text-[#173c34]">Clean Code</p>
+                <p class="m-0 mt-0.5 text-xs text-[#68746d]">Robert C. Martin · Software</p>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                Available
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-lg border border-[#edf2eb] bg-[#f8faf7] px-4 py-3">
+              <div>
+                <p class="m-0 text-sm font-semibold text-[#173c34]">The Pragmatic Programmer</p>
+                <p class="m-0 mt-0.5 text-xs text-[#68746d]">Hunt &amp; Thomas · Engineering</p>
+              </div>
+              <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">
+                Requested
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-lg border border-[#edf2eb] bg-[#f8faf7] px-4 py-3">
+              <div>
+                <p class="m-0 text-sm font-semibold text-[#173c34]">Design Patterns</p>
+                <p class="m-0 mt-0.5 text-xs text-[#68746d]">Gamma et al. · Architecture</p>
+              </div>
+              <span class="rounded-full bg-[#d7eee6] px-2.5 py-1 text-[11px] font-bold text-[#175c4b]">
+                Issued
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-6 border-l-4 border-[#ba573f] bg-[#edf2eb]/60 px-4 py-3.5">
+            <p class="m-0 font-serif text-lg italic leading-snug text-[#173c34]">
+              "Read, learn, return for more."
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Quick Highlights Strip -->
+  <section id="about" class="border-y border-[#d5dfd4] bg-[#fffefa]">
+    <div class="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:px-12">
+      <div class="flex items-start gap-3.5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#d7eee6] text-[#175c4b]">
+          <svg lucideSearch size="18" aria-hidden="true"></svg>
+        </span>
+        <div>
+          <p class="m-0 text-sm font-bold text-[#173c34]">Instant Search</p>
+          <p class="m-0 mt-1 text-xs leading-relaxed text-[#68746d]">Find books by title, author, or ISBN in seconds.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#d7eee6] text-[#175c4b]">
+          <svg lucideBookMarked size="18" aria-hidden="true"></svg>
+        </span>
+        <div>
+          <p class="m-0 text-sm font-bold text-[#173c34]">Quick Requests</p>
+          <p class="m-0 mt-1 text-xs leading-relaxed text-[#68746d]">Request available copies with a single click.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#d7eee6] text-[#175c4b]">
+          <svg lucideClipboardCheck size="18" aria-hidden="true"></svg>
+        </span>
+        <div>
+          <p class="m-0 text-sm font-bold text-[#173c34]">Fast Approvals</p>
+          <p class="m-0 mt-1 text-xs leading-relaxed text-[#68746d]">Librarians approve or reject requests cleanly.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#d7eee6] text-[#175c4b]">
+          <svg lucideClock size="18" aria-hidden="true"></svg>
+        </span>
+        <div>
+          <p class="m-0 text-sm font-bold text-[#173c34]">Clear History</p>
+          <p class="m-0 mt-1 text-xs leading-relaxed text-[#68746d]">Track issued books, dates, and returns anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+    <div class="max-w-2xl">
+      <p class="m-0 text-xs font-bold uppercase tracking-[1.4px] text-[#ba573f]">Simple workflow</p>
+      <h2 class="m-0 mt-2 font-serif text-3xl font-normal text-[#173c34] sm:text-4xl">
+        From shelf to reading desk in three steps
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <article class="rounded-xl border border-[#d5dfd4] bg-[#fffefa] p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="font-serif text-3xl text-[#ba573f]">01</span>
+          <span class="grid size-10 place-items-center rounded-lg bg-[#edf2eb] text-[#1d5b4b]">
+            <svg lucideBookOpen size="18" aria-hidden="true"></svg>
+          </span>
+        </div>
+        <h3 class="mt-5 text-base font-bold text-[#173c34]">Explore the Catalog</h3>
+        <p class="mt-2 text-sm leading-6 text-[#68746d]">
+          Browse curated categories and check real-time copy counts before placing a request.
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-[#d5dfd4] bg-[#fffefa] p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="font-serif text-3xl text-[#ba573f]">02</span>
+          <span class="grid size-10 place-items-center rounded-lg bg-[#edf2eb] text-[#1d5b4b]">
+            <svg lucideClipboardCheck size="18" aria-hidden="true"></svg>
+          </span>
+        </div>
+        <h3 class="mt-5 text-base font-bold text-[#173c34]">Request &amp; Approval</h3>
+        <p class="mt-2 text-sm leading-6 text-[#68746d]">
+          Students submit a request in one click; library staff review and approve it directly from their panel.
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-[#d5dfd4] bg-[#fffefa] p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="font-serif text-3xl text-[#ba573f]">03</span>
+          <span class="grid size-10 place-items-center rounded-lg bg-[#edf2eb] text-[#1d5b4b]">
+            <svg lucideClock size="18" aria-hidden="true"></svg>
+          </span>
+        </div>
+        <h3 class="mt-5 text-base font-bold text-[#173c34]">Borrow &amp; Track</h3>
+        <p class="mt-2 text-sm leading-6 text-[#68746d]">
+          Keep an eye on your currently issued books, request statuses, and past returns all in one place.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Built for Students & Staff -->
+  <section id="features" class="border-t border-[#d5dfd4] bg-[#fffefa] py-16">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div class="max-w-2xl">
+        <p class="m-0 text-xs font-bold uppercase tracking-[1.4px] text-[#ba573f]">Tailored experience</p>
+        <h2 class="m-0 mt-2 font-serif text-3xl font-normal text-[#173c34] sm:text-4xl">
+          Designed for both students and library staff
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-xl border border-[#d5dfd4] bg-[#f8faf7] p-7">
+          <div class="flex items-center gap-3">
+            <span class="grid size-11 place-items-center rounded-lg bg-[#1d5b4b] text-[#fffefa]">
+              <svg lucideUsers size="20" aria-hidden="true"></svg>
+            </span>
+            <div>
+              <h3 class="m-0 text-lg font-bold text-[#173c34]">For Students</h3>
+              <p class="m-0 text-xs text-[#68746d]">Simple self-service borrowing</p>
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-[#293d37]">
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#1d5b4b]" aria-hidden="true"></svg>
+              Search and filter books by title, author, or ISBN
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#1d5b4b]" aria-hidden="true"></svg>
+              Request available books and see live status updates
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#1d5b4b]" aria-hidden="true"></svg>
+              View issued books and full request history anytime
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-[#d5dfd4] bg-[#f8faf7] p-7">
+          <div class="flex items-center gap-3">
+            <span class="grid size-11 place-items-center rounded-lg bg-[#ba573f] text-[#fffefa]">
+              <svg lucideShieldCheck size="20" aria-hidden="true"></svg>
+            </span>
+            <div>
+              <h3 class="m-0 text-lg font-bold text-[#173c34]">For Library Staff</h3>
+              <p class="m-0 text-xs text-[#68746d]">Organized catalog &amp; issue control</p>
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-[#293d37]">
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#ba573f]" aria-hidden="true"></svg>
+              Add, update, and organize library books and copy counts
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#ba573f]" aria-hidden="true"></svg>
+              Approve or reject student book requests with instant feedback
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg lucideCheckCircle2 size="16" class="shrink-0 text-[#ba573f]" aria-hidden="true"></svg>
+              Monitor all issued books and process returns cleanly
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#173c34] px-7 py-10 text-[#fffefa] shadow-md sm:px-12 lg:flex-row lg:items-center">
+      <div class="max-w-xl">
+        <p class="m-0 text-xs font-bold uppercase tracking-[1.4px] text-[#d7eee6]">Get started today</p>
+        <h2 class="m-0 mt-2 font-serif text-3xl font-normal text-[#fffefa]">
+          Ready to find your next great read?
+        </h2>
+        <p class="m-0 mt-2.5 text-sm leading-6 text-[#d5dfd4]">
+          Sign in to your account or register as a student to start exploring the Campus Library catalog.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        @if (!isLoggedIn()) {
+          <a
+            routerLink="/register"
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-[#fffefa] px-5 text-sm font-semibold text-[#173c34] transition hover:bg-[#d7eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+          >
+            Register now
+          </a>
+          <a
+            routerLink="/login"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-[#d7eee6]/40 px-5 text-sm font-semibold text-[#fffefa] transition hover:bg-[#1d5b4b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+          >
+            Sign in
+          </a>
+        } @else {
+          <a
+            [routerLink]="getDashboardLink()"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#fffefa] px-5 text-sm font-semibold text-[#173c34] transition hover:bg-[#d7eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc8a57]"
+          >
+            <span>Open Dashboard</span>
+            <svg lucideArrowRight size="16" aria-hidden="true"></svg>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#d5dfd4] bg-[#fffefa]">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-7 text-xs text-[#68746d] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-7 place-items-center rounded-full bg-[#d7eee6] font-serif text-[11px] font-bold text-[#175c4b]" aria-hidden="true">
+          CL
+        </span>
+        <span class="font-semibold text-[#173c34]">Campus Library</span>
+        <span class="text-[#cbd6ce]">|</span>
+        <span>One library, shared by its community.</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-5" aria-label="Footer navigation">
+        <a href="#home" class="text-[#526059] no-underline transition hover:text-[#173c34]">Home</a>
+        <a href="#how-it-works" class="text-[#526059] no-underline transition hover:text-[#173c34]">How it works</a>
+        <a href="#features" class="text-[#526059] no-underline transition hover:text-[#173c34]">Features</a>
+        @if (!isLoggedIn()) {
+          <a routerLink="/login" class="font-semibold text-[#1d5b4b] no-underline hover:underline">Login</a>
+          <a routerLink="/register" class="font-semibold text-[#1d5b4b] no-underline hover:underline">Register</a>
+        }
+      </nav>
+    </div>
+  </footer>
 </main>
